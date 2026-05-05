@@ -20,30 +20,30 @@ func formatInput(input []string, airports []Airport) []string {
 
 			if strings.Contains(line, "##"+airport.icao_code) {
 				if strings.Contains(airport.name, "\uFFFD") || airport.name == "" {
-					fmt.Println("Airport name is malformed... or missing... or a secret agent... or a prankster... or")
+					fmt.Println("\033[31m" + "Airport name is malformed... " + "\033[1m" + "or missing... " + "\033[4m" + " or a secret agent... or a prankster... or" + "\033[0m")
 					os.Exit(0)
 				}
 
-				line = strings.Replace(line, "##"+airport.icao_code, airport.name, -1)
+				line = strings.Replace(line, "##"+airport.icao_code, "\033[92m"+airport.name+"\033[0m", -1)
 			}
 
 			if strings.Contains(line, "#"+airport.iata_code) {
 				if strings.Contains(airport.name, "\uFFFD") || airport.name == "" {
-					fmt.Println("Airport name is malformed... or missing... or a secret agent... or a prankster... or")
+					fmt.Println("\033[31m" + "Airport name is malformed... " + "\033[1m" + "or missing... " + "\033[4m" + " or a secret agent... or a prankster... or" + "\033[0m")
 					os.Exit(0)
 				}
 
-				line = strings.Replace(line, "#"+airport.iata_code, airport.name, -1)
+				line = strings.Replace(line, "#"+airport.iata_code, "\033[92m"+airport.name+"\033[0m", -1)
 			}
 
 			if strings.Contains(line, "*"+airport.name) {
 				// fmt.Println(airport.name, airport.municipality)
 				if strings.Contains(airport.municipality, "\uFFFD") || airport.municipality == "" {
-					fmt.Println("City name is malformed... or missing... or a secret agent... or a prankster... or")
+					fmt.Println("\033[31m" + "Airport name is malformed... " + "\033[1m" + "or missing... " + "\033[4m" + " or a secret agent... or a prankster... or" + "\033[0m")
 					os.Exit(0)
 				}
 
-				line = strings.Replace(line, "*"+airport.name, airport.municipality, -1)
+				line = strings.Replace(line, "*"+airport.name, "\033[92m"+airport.municipality+"\033[0m", -1)
 			}
 		}
 
@@ -58,16 +58,16 @@ func formatInput(input []string, airports []Airport) []string {
 					if line[j:j+2] == "D(" && !(unicode.IsDigit(rune(line[j-1]))) && !(unicode.IsLetter(rune(line[j-1]))) {
 						if len(line) > endIndex+j+1 {
 							if unicode.IsDigit(rune(line[j+endIndex+1])) || unicode.IsLetter(rune(line[j+endIndex+1])) {
-
+								continue
 							}
 						}
 
 						parsedTime, err := time.Parse(inputTimeLayout, line[j+2:j+endIndex])
 						if err != nil {
-							formatted = append(formatted, line)
+							// formatted = append(formatted, line)
 							continue
 						}
-						line = strings.Replace(line, line[j:j+endIndex+1], parsedTime.Format("02 Jan 2006"), 1)
+						line = strings.Replace(line, line[j:j+endIndex+1], "\033[34m"+parsedTime.Format("02 Jan 2006")+"\033[0m", 1)
 
 					} else if line[j:j+4] == "T12(" && !(unicode.IsDigit(rune(line[j-1]))) && !(unicode.IsLetter(rune(line[j-1]))) {
 						if len(line) > endIndex+j+1 {
@@ -78,10 +78,10 @@ func formatInput(input []string, airports []Airport) []string {
 
 						parsedTime, err := time.Parse(inputTimeLayout, line[j+4:j+endIndex])
 						if err != nil {
-							formatted = append(formatted, line)
+							// formatted = append(formatted, line)
 							continue
 						}
-						line = strings.Replace(line, line[j:j+endIndex+1], parsedTime.Format("03:04PM (-07:00)"), 1)
+						line = strings.Replace(line, line[j:j+endIndex+1], "\033[34m"+parsedTime.Format("03:04PM (-07:00)")+"\033[0m", 1)
 
 					} else if line[j:j+4] == "T24(" && !(unicode.IsDigit(rune(line[j-1]))) && !(unicode.IsLetter(rune(line[j-1]))) {
 						if len(line) > endIndex+j+1 {
@@ -92,11 +92,11 @@ func formatInput(input []string, airports []Airport) []string {
 
 						parsedTime, err := time.Parse(inputTimeLayout, line[j+4:j+endIndex])
 						if err != nil {
-							formatted = append(formatted, line)
+							// formatted = append(formatted, line)
 							continue
 						}
 
-						line = strings.Replace(line, line[j:j+endIndex+1], parsedTime.Format("15:04 (-07:00)"), 1)
+						line = strings.Replace(line, line[j:j+endIndex+1], "\033[34m"+parsedTime.Format("15:04 (-07:00)")+"\033[0m", 1)
 					}
 				} else {
 					break

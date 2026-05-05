@@ -13,13 +13,14 @@ func getAirportData(filePath string) []Airport {
 	dataPointer, err := os.Open(filePath)
 
 	if err != nil {
-		fmt.Println("Did you give the correct airport-lookup.csv path?")
+		fmt.Println("\033[31m" + "Did you give the correct airport-lookup.csv path?" + "\033[0m")
+		os.Exit(0)
 	}
 
 	dataBytes, err := io.ReadAll(dataPointer)
 
 	if err != nil {
-		fmt.Println("Problem reading the csv file!")
+		fmt.Println("\033[31m" + "Problem reading the csv file!\n It's all your fault." + "\033[0m")
 		os.Exit(0)
 	}
 
@@ -29,7 +30,6 @@ func getAirportData(filePath string) []Airport {
 	for {
 		entry, err := reader.Read()
 		if err != nil && err != io.EOF {
-			// fmt.Printf("Entered IF ERROR ! nil: %v\n\n\n\n", err)
 			break
 		} else if err == io.EOF {
 			break
@@ -41,7 +41,7 @@ func getAirportData(filePath string) []Airport {
 	titleRow := readableData[0]
 
 	if len(titleRow) != 6 {
-		fmt.Printf("Nearly Headless Nick! Head Row is malformed.")
+		fmt.Printf("\033[31m" + "Nearly Headless Nick! Head Row is malformed." + "\033[0m")
 		os.Exit(0)
 	}
 
@@ -58,7 +58,7 @@ func getAirportData(filePath string) []Airport {
 
 	for i, _ := range titleRow {
 		if !strings.Contains(titleString, neededHeaders[i]) {
-			fmt.Printf("Title row is messed up!\n%s: %s", titleString, neededHeaders[i])
+			fmt.Printf("\033[31m" + "Nearly Headless Nick! Head Row is malformed." + "\033[0m")
 			os.Exit(0)
 		}
 	}
@@ -78,7 +78,7 @@ func getAirportData(filePath string) []Airport {
 		case "coordinates":
 			coordinatesColumn = i
 		default:
-			fmt.Printf("Title row is messed up!\n%s: %s", titleString, neededHeaders[i])
+			fmt.Printf("\033[31m" + "Nearly Headless Nick! Head Row is malformed." + "\033[0m")
 			os.Exit(0)
 		}
 	}

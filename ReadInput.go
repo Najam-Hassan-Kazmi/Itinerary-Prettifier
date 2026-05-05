@@ -9,7 +9,7 @@ import (
 func readInput(filePath string) []string {
 	data, err := os.ReadFile(filePath)
 	if err != nil {
-		fmt.Println("Input file is 404!")
+		fmt.Println("Input file is 404!" + "\033[31m" + " YOU **** 🤬" + "\033[0m")
 	}
 
 	readableData := string(data)
