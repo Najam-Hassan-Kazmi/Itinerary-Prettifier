@@ -3,16 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+	"prettifier/internal"
 )
-
-type Airport struct {
-	name         string
-	isoCountry   string
-	municipality string
-	icao_code    string
-	iata_code    string
-	coordinates  string
-}
 
 func main() {
 
@@ -34,11 +26,11 @@ func main() {
 		fmt.Printf("itinerary usage:\ngo run . ./input.txt ./output.txt ./airport-lookup.csv")
 	}
 
-	airportList := getAirportData(airportFile)
-	input := readInput(inputFile)
+	airportList := internal.GetAirportData(airportFile)
+	input := internal.ReadInput(inputFile)
 
-	formattedInput := formatInput(input, airportList)
+	formattedInput := internal.FormatInput(input, airportList)
 
-	output(formattedInput, outputFile)
+	internal.Output(formattedInput, outputFile)
 
 }

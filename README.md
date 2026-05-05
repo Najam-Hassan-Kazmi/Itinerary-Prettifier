@@ -24,9 +24,11 @@ go run . ./input.txt ./output.txt ./airport-lookup.csv
 prettifier/
 ├── main.go
 ├── internal/
-│   ├── parser.go
-│   ├── formatter.go
-│   └── airport.go
+│   ├── FormatInput.go
+│   ├── GetAirportData.go
+│   ├── GetAirportData.go
+│   ├── Output.go
+│   └── Header.go
 ├── assets/
 │   ├── banner.png
 │   ├── program-header.png
