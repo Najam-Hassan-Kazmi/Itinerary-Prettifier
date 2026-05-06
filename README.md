@@ -6,8 +6,15 @@ A command-line tool that transforms airport codes into readable airport names an
 
 - Converts ICAO/IATA codes (e.g., `#LHR`, `##EDDW`) to full airport names or city names
 - Formats ISO timestamps into readable formats
+
+<br><br>
+### This input:
 ![Input](./assets/input.png)
+
+<br><br>
+### Converts to:
 ![Output on Terminal](./assets/printed-output.png)
+
 
 
 - Identifies malformed or corrupted airport data with clear error messages
@@ -44,4 +51,4 @@ prettifier/
 ![Header Art](./assets/program-header.png)
 
 
-# Thanks for you attention!
+# Thanks for your attention!

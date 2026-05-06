@@ -10,6 +10,7 @@ func ReadInput(filePath string) []string {
 	data, err := os.ReadFile(filePath)
 	if err != nil {
 		fmt.Println("Input file is 404!" + "\033[31m" + " YOU **** 🤬" + "\033[0m")
+		os.Exit(0)
 	}
 
 	readableData := string(data)

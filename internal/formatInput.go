@@ -28,6 +28,23 @@ func FormatInput(input []string, airports []Airport) []string {
 		for _, airport := range airports {
 
 			if strings.Contains(line, "##"+airport.icao_code) {
+
+				//Trash Trailing Check==========================================================
+				startIndex := strings.Index(line, "##")
+				endIndex := strings.Index(line, "##") + 5
+
+				if startIndex != 0 {
+					if unicode.IsDigit(rune(line[startIndex-1])) || unicode.IsLetter(rune(line[startIndex-1])) {
+						continue
+					}
+				}
+
+				if len(line) > endIndex+5 {
+					if unicode.IsDigit(rune(line[endIndex])) || unicode.IsLetter(rune(line[endIndex])) {
+						continue
+					}
+				}
+
 				if strings.Contains(airport.name, "\uFFFD") || airport.name == "" {
 					fmt.Println("\033[31m" + "Airport name is malformed... " + "\033[1m" + "or missing... " + "\033[4m" + " or a secret agent... or a prankster... or" + "\033[0m")
 					os.Exit(0)
@@ -37,6 +54,24 @@ func FormatInput(input []string, airports []Airport) []string {
 			}
 
 			if strings.Contains(line, "#"+airport.iata_code) {
+
+				//Trash Trailing Check==========================================================
+				startIndex := strings.Index(line, "#")
+				endIndex := strings.Index(line, "#") + 4
+				fmt.Printf("%s", string(line[endIndex]))
+
+				if startIndex != 0 {
+					if unicode.IsDigit(rune(line[startIndex-1])) || unicode.IsLetter(rune(line[startIndex-1])) {
+						continue
+					}
+				}
+
+				if len(line) > endIndex+4 {
+					if unicode.IsDigit(rune(line[endIndex])) || unicode.IsLetter(rune(line[endIndex])) {
+						continue
+					}
+				}
+
 				if strings.Contains(airport.name, "\uFFFD") || airport.name == "" {
 					fmt.Println("\033[31m" + "Airport name is malformed... " + "\033[1m" + "or missing... " + "\033[4m" + " or a secret agent... or a prankster... or" + "\033[0m")
 					os.Exit(0)
@@ -45,14 +80,13 @@ func FormatInput(input []string, airports []Airport) []string {
 				line = strings.Replace(line, "#"+airport.iata_code, "\033[92m"+airport.name+"\033[0m", -1)
 			}
 
-			if strings.Contains(line, "*"+airport.name) {
-				// fmt.Println(airport.name, airport.municipality)
+			if strings.Contains(line, "*\033[92m"+airport.name) {
 				if strings.Contains(airport.municipality, "\uFFFD") || airport.municipality == "" {
 					fmt.Println("\033[31m" + "Airport name is malformed... " + "\033[1m" + "or missing... " + "\033[4m" + " or a secret agent... or a prankster... or" + "\033[0m")
 					os.Exit(0)
 				}
 
-				line = strings.Replace(line, "*"+airport.name, "\033[92m"+airport.municipality+"\033[0m", -1)
+				line = strings.Replace(line, "*\033[92m"+airport.name, "\033[92m"+airport.municipality, -1)
 			}
 		}
 
