@@ -29,6 +29,12 @@ func FormatInput(input []string, airports []Airport) []string {
 
 			if strings.Contains(line, "##"+airport.icao_code) {
 
+				//Malformed Row Check===========================================================
+				if airport.name == "" || airport.icao_code == "" || airport.isoCountry == "" || airport.municipality == "" || airport.iata_code == "" || airport.coordinates == "" {
+					fmt.Println("\033[31mAirport data is \033[04mkhallaass!\033[0m")
+					os.Exit(0)
+				}
+
 				//Trash Trailing Check==========================================================
 				startIndex := strings.Index(line, "##")
 				endIndex := strings.Index(line, "##") + 5
@@ -55,10 +61,16 @@ func FormatInput(input []string, airports []Airport) []string {
 
 			if strings.Contains(line, "#"+airport.iata_code) {
 
+				//Malformed Row Check===========================================================
+				if airport.name == "" || airport.icao_code == "" || airport.isoCountry == "" || airport.municipality == "" || airport.iata_code == "" || airport.coordinates == "" {
+					fmt.Println("\033[31mAirport data is \033[04mkhallaass!\033[0m")
+					os.Exit(0)
+				}
+
 				//Trash Trailing Check==========================================================
 				startIndex := strings.Index(line, "#")
 				endIndex := strings.Index(line, "#") + 4
-				fmt.Printf("%s", string(line[endIndex]))
+				// fmt.Printf("%s", string(line[endIndex]))
 
 				if startIndex != 0 {
 					if unicode.IsDigit(rune(line[startIndex-1])) || unicode.IsLetter(rune(line[startIndex-1])) {
