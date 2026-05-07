@@ -45,8 +45,9 @@ func FormatInput(input []string, airports []Airport) []string {
 					}
 				}
 
-				if len(line) > endIndex+5 {
-					if unicode.IsDigit(rune(line[endIndex])) || unicode.IsLetter(rune(line[endIndex])) {
+				fmt.Printf("line:%s\n length of line: %d\nstartInd: %d - %s\nendInd: %d - %s\n\n\n", line, len(line), startIndex, string(line[startIndex]), endIndex, string(line[endIndex]))
+				if len(line) > endIndex+1 {
+					if unicode.IsDigit(rune(line[endIndex+1])) || unicode.IsLetter(rune(line[endIndex+1])) {
 						continue
 					}
 				}
@@ -69,7 +70,8 @@ func FormatInput(input []string, airports []Airport) []string {
 
 				//Trash Trailing Check==========================================================
 				startIndex := strings.Index(line, "#")
-				endIndex := strings.Index(line, "#") + 4
+				endIndex := strings.Index(line, "#") + 3
+				// fmt.Printf("CHECK\n%s", string(line[endIndex]))
 				// fmt.Printf("%s", string(line[endIndex]))
 
 				if startIndex != 0 {
@@ -78,8 +80,9 @@ func FormatInput(input []string, airports []Airport) []string {
 					}
 				}
 
-				if len(line) > endIndex+4 {
-					if unicode.IsDigit(rune(line[endIndex])) || unicode.IsLetter(rune(line[endIndex])) {
+				if len(line) > endIndex+1 {
+					if unicode.IsDigit(rune(line[endIndex+1])) || unicode.IsLetter(rune(line[endIndex+1])) {
+						// fmt.Printf("Entered===============Suffic\n%s", string(line[endIndex+1]))
 						continue
 					}
 				}
@@ -119,7 +122,6 @@ func FormatInput(input []string, airports []Airport) []string {
 
 						parsedTime, err := time.Parse(inputTimeLayout, line[j+2:j+endIndex])
 						if err != nil {
-							// formatted = append(formatted, line)
 							continue
 						}
 						line = strings.Replace(line, line[j:j+endIndex+1], "\033[34m"+parsedTime.Format("02 Jan 2006")+"\033[0m", 1)
@@ -133,7 +135,6 @@ func FormatInput(input []string, airports []Airport) []string {
 
 						parsedTime, err := time.Parse(inputTimeLayout, line[j+4:j+endIndex])
 						if err != nil {
-							// formatted = append(formatted, line)
 							continue
 						}
 						line = strings.Replace(line, line[j:j+endIndex+1], "\033[34m"+parsedTime.Format("03:04PM (-07:00)")+"\033[0m", 1)
@@ -147,7 +148,6 @@ func FormatInput(input []string, airports []Airport) []string {
 
 						parsedTime, err := time.Parse(inputTimeLayout, line[j+4:j+endIndex])
 						if err != nil {
-							// formatted = append(formatted, line)
 							continue
 						}
 

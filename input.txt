@@ -1,1 +1,46 @@
-#HFN
+Your flight departs from #HAJ, and your     destination is ##EDDW.日本
+Your flight departs from #HAJ, and your destination is ##EDDW
+##EDDW - start ##EDDW ##EDDW ##EDDW
+*#LAX *#LAX *#LAX
+*##EFHK - start *##EFHK
+*#AAA #AAA *##AAAA ##AAAA
+() (a) (abc) D( D() ( D(2023-11-06T10:15Z), D(2023-11-06T10:15Z)9
+Flight:#HIR->##ZUHY
+
+Flight #LAX departs at T12(2023-11-05T14:30-08:00) and arrives at ##EGLL on     D(2023-11-06T10:15Z).
+
+1.D(2022-05-09T08:07Z)
+2. T12(2069-04-24T19:18-02:00)
+3. T12(2080-05-04T14:54Z)
+4. T12(1980-02-17T03:30+11:00)
+5. T12(2029-09-04T03:09Z)
+6. T24(2032-07-17T04:08+13:00)
+7. T24(2084-04-13T17:54Z)
+8. T24(2024-07-23T15:29-11:00)
+9. T24(2042-09-01T21:43Z)
+
+Valid iata: #HEM
+Valid icao: ##EFHK
+Valid symbol: #LAX!
+
+Invalid suffix: #LAXabc
+Invalid prefix: abc#LAX
+Invalid short: #LA
+
+Invalid suffix: ##EGLLX
+Invalid prefix: abc##EGLL
+Invalid short: ##EGL
+
+Invalid format type: T13(2023-12-01T15:00+02:00)
+Invalid offset: T12(2023-12-01T15:00-2:00)
+Invalid date: D(2023-99-99T99:99+99:99)
+
+
+
+
+Line after many empty lines
+Line between
+line2\v\v\f\r between
+Line 1Line 2Line 3
+
+End
