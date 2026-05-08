@@ -45,7 +45,7 @@ func FormatInput(input []string, airports []Airport) []string {
 					}
 				}
 
-				fmt.Printf("line:%s\n length of line: %d\nstartInd: %d - %s\nendInd: %d - %s\n\n\n", line, len(line), startIndex, string(line[startIndex]), endIndex, string(line[endIndex]))
+				// fmt.Printf("line:%s\n length of line: %d\nstartInd: %d - %s\nendInd: %d - %s\n\n\n", line, len(line), startIndex, string(line[startIndex]), endIndex, string(line[endIndex]))
 				if len(line) > endIndex+1 {
 					if unicode.IsDigit(rune(line[endIndex+1])) || unicode.IsLetter(rune(line[endIndex+1])) {
 						continue

@@ -13,7 +13,7 @@ func GetAirportData(filePath string) []Airport {
 	dataPointer, err := os.Open(filePath)
 
 	if err != nil {
-		fmt.Println("\033[31m" + "Did you give the correct airport-lookup.csv path?" + "\033[0m")
+		fmt.Println("\033[31m" + "Did you give the correct airport-lookup.csv path?\nAirport Data not found." + "\033[0m")
 		os.Exit(0)
 	}
 
